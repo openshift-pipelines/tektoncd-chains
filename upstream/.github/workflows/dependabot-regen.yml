@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
 
@@ -54,6 +54,10 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
         run: |
+          # Commit with a CLA-signed maintainer identity. EasyCLA checks the
+          # commit author (not the PR opener). CHATOPS_TOKEN still opens the
+          # PR as @tekton-robot; tekton-robot/tekton-bot noreply emails are
+          # not authorized under EasyCLA.
           git config user.name "Jawed khelil"
           git config user.email "jkhelil@redhat.com"
 
